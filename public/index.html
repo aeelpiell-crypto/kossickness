@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Meta Tags - SEO dan Responsive -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kos-Sickness: Aplikasi AI untuk konsultasi kesehatan mahasiswa kos">
+    <meta name="theme-color" content="#14b8a6">
+    
+    <!-- Title -->
+    <title>Kos-Sickness - Konsultasi Kesehatan AI</title>
+    
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Mobile Sidebar Toggle Button -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h5 class="mb-0">
+                <i class="bi bi-hospital"></i> Kos-Sickness
+            </h5>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#main-app" class="sidebar-link active" data-section="home">
+                <i class="bi bi-house-door"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="#" class="sidebar-link" data-section="about">
+                <i class="bi bi-info-circle"></i>
+                <span>Tentang Aplikasi</span>
+            </a>
+            <a href="#" class="sidebar-link" data-section="features">
+                <i class="bi bi-star"></i>
+                <span>Fitur</span>
+            </a>
+            <a href="#" class="sidebar-link" data-section="faq">
+                <i class="bi bi-question-circle"></i>
+                <span>FAQ</span>
+            </a>
+            <a href="#" class="sidebar-link" data-section="contact">
+                <i class="bi bi-telephone"></i>
+                <span>Hubungi Kami</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-info">
+                <p class="small mb-2"><strong>Versi:</strong> 1.0.0</p>
+                <p class="small mb-3"><strong>Status:</strong> Beta</p>
+                <p class="small text-muted">Powered by Groq AI</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay (untuk mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Header Hero Section -->
+    <header class="hero-section">
+        <div class="container-fluid">
+            <div class="row align-items-center justify-content-between px-3 py-5">
+                <!-- Kolom Kiri - Hero Content -->
+                <div class="col-md-6 text-white">
+                    <!-- Icon Kesehatan -->
+                    <div class="hero-icon mb-4">
+                        <i class="bi bi-hospital"></i>
+                    </div>
+                    
+                    <!-- Judul Besar -->
+                    <h1 class="hero-title mb-3">
+                        Kos-Sickness
+                    </h1>
+                    
+                    <!-- Subtitle -->
+                    <p class="hero-subtitle mb-3">
+                        Konsultasi Kesehatan AI untuk Mahasiswa Kos
+                    </p>
+                    
+                    <!-- Deskripsi Kecil -->
+                    <p class="hero-description mb-4">
+                        <i class="bi bi-lightning-charge"></i> Powered by Groq AI
+                    </p>
+                    
+                    <!-- CTA Button -->
+                    <a href="#main-app" class="btn btn-light btn-lg rounded-pill">
+                        <i class="bi bi-arrow-down"></i> Mulai Konsultasi
+                    </a>
+                </div>
+                
+                <!-- Kolom Kanan - Ilustrasi -->
+                <div class="col-md-6 text-center hero-illustration">
+                    <div class="illustration-circle">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Section -->
+    <main id="main-app" class="main-section py-5">
+        <div class="container">
+            <!-- Title Section -->
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="section-title mb-2">
+                        <i class="bi bi-shield-check"></i> Analisis Kesehatan Anda
+                    </h2>
+                    <p class="section-subtitle text-muted">
+                        Jelaskan gejala Anda dan dapatkan analisis awal dari AI kesehatan kami
+                    </p>
+                </div>
+            </div>
+
+            <!-- Main Content - 2 Column Layout -->
+            <div class="row g-4">
+                <!-- Kolom Kiri (70%) - Input Form -->
+                <div class="col-lg-8">
+                    <!-- Form Card -->
+                    <div class="card form-card glass-effect">
+                        <div class="card-body p-5">
+                            <!-- Card Header -->
+                            <div class="mb-4">
+                                <h3 class="card-title mb-2">
+                                    <i class="bi bi-clipboard-check text-success"></i> Laporan Gejala Kesehatan
+                                </h3>
+                                <p class="card-subtitle text-muted">
+                                    Jelaskan gejala atau keluhan kesehatan yang Anda alami dengan detail. 
+                                    AI akan menganalisis dan memberikan saran penanganan awal.
+                                </p>
+                            </div>
+
+                            <!-- Form Group -->
+                            <form id="symptomForm">
+                                <!-- Textarea Input -->
+                                <div class="mb-4">
+                                    <label for="symptomInput" class="form-label">
+                                        <strong>Deskripsi Keluhan</strong>
+                                    </label>
+                                    <textarea 
+                                        id="symptomInput" 
+                                        class="form-control form-control-lg textarea-input"
+                                        placeholder="Saya mengalami sakit kepala, demam, badan lemas sejak kemarin..."
+                                        rows="6"
+                                        maxlength="2000"
+                                        required
+                                    ></textarea>
+                                    
+                                    <!-- Karakter Counter -->
+                                    <small class="text-muted d-block mt-2">
+                                        <span id="charCount">0</span>/2000 karakter
+                                    </small>
+                                </div>
+
+                                <!-- Alert Disclaimer -->
+                                <div class="alert alert-warning mb-4 glass-alert" role="alert">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                    <strong>Penting:</strong> Informasi AI ini hanya untuk edukasi awal. 
+                                    Jika gejala berat atau tidak membaik, segera konsultasi dengan dokter profesional.
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button 
+                                    type="submit" 
+                                    class="btn btn-primary btn-lg w-100 submit-btn rounded-pill"
+                                    id="analyzeBtn"
+                                >
+                                    <i class="bi bi-search"></i> Analisis Keluhan
+                                </button>
+
+                                <!-- Loading State (Hidden by default) -->
+                                <div id="loadingState" class="text-center mt-4" style="display: none;">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-3 text-muted">
+                                        <i class="bi bi-hourglass-split"></i> AI sedang menganalisis keluhan Anda...
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Result Section (Hidden by default) -->
+                    <div id="resultSection" style="display: none;">
+                        <div class="card result-card glass-effect mt-5">
+                            <div class="card-body p-5">
+                                <h3 class="card-title mb-4">
+                                    <i class="bi bi-check-circle text-success"></i> Hasil Analisis
+                                </h3>
+                                
+                                <!-- Result Content -->
+                                <div id="resultContent" class="result-content">
+                                    <!-- Konten hasil akan di-generate oleh JavaScript -->
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="d-grid gap-2 mt-5">
+                                    <button class="btn btn-outline-primary btn-lg rounded-pill" onclick="location.reload()">
+                                        <i class="bi bi-arrow-clockwise"></i> Analisis Lagi
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error Section (Hidden by default) -->
+                    <div id="errorSection" style="display: none;">
+                        <div class="alert alert-danger mt-5 alert-dismissible fade show glass-alert" role="alert">
+                            <i class="bi bi-exclamation-circle"></i>
+                            <strong>Error!</strong>
+                            <span id="errorMessage"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (30%) - Info & Tips -->
+                <div class="col-lg-4">
+                    <!-- Card 1: Features -->
+                    <div class="card info-card glass-effect mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">
+                                <i class="bi bi-stars text-warning"></i> Fitur Aplikasi
+                            </h5>
+                            <ul class="feature-list">
+                                <li><i class="bi bi-check-circle text-success"></i> AI Analysis</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Instant Response</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Spesifik Mahasiswa Kos</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Privat & Aman</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Health Tips -->
+                    <div class="card info-card glass-effect mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">
+                                <i class="bi bi-lightbulb text-info"></i> Tips Kesehatan
+                            </h5>
+                            <ul class="tips-list">
+                                <li><i class="bi bi-droplet text-primary"></i> Minum air putih cukup</li>
+                                <li><i class="bi bi-moon text-info"></i> Istirahat minimal 7 jam</li>
+                                <li><i class="bi bi-egg text-warning"></i> Konsumsi makanan bergizi</li>
+                                <li><i class="bi bi-medical-cross text-danger"></i> Jangan menunda pemeriksaan jika gejala berat</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Disclaimer -->
+                    <div class="card info-card glass-effect disclaimer-card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">
+                                <i class="bi bi-shield-exclamation text-danger"></i> Disclaimer Medis
+                            </h5>
+                            <p class="small">
+                                <strong>Informasi penting:</strong> Informasi yang diberikan AI hanya untuk 
+                                edukasi dan tidak menggantikan diagnosis dokter profesional. Selalu konsultasikan 
+                                dengan dokter untuk diagnosis dan perawatan yang akurat.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">
+                        <i class="bi bi-heart-fill text-danger"></i> 
+                        Kos-Sickness © 2024 - Kesehatan untuk Semua Mahasiswa
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <small class="text-muted">
+                        Powered by 
+                        <strong><i class="bi bi-lightning"></i> Groq AI</strong>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="/js/app.js"></script>
+</body>
+</html>

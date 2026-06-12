@@ -1,0 +1,1005 @@
+/**
+ * public/css/style.css
+ * Stylesheet untuk Kos-Sickness
+ * Desain modern dengan gradient, glassmorphism, dan animasi
+ */
+
+/* ============================================
+   ROOT VARIABLES & GLOBAL STYLES
+   ============================================ */
+
+:root {
+  /* Color Palette */
+  --primary-gradient: linear-gradient(135deg, #14b8a6 0%, #2563eb 50%, #4338ca 100%);
+  --secondary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --light-gradient: linear-gradient(135deg, #f0f9ff 0%, #f3f4f6 100%);
+  
+  /* Primary Colors */
+  --teal: #14b8a6;
+  --blue: #2563eb;
+  --indigo: #4338ca;
+  
+  /* Neutral Colors */
+  --white: #ffffff;
+  --light: #f8fafc;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-400: #9ca3af;
+  --gray-600: #4b5563;
+  --gray-800: #1f2937;
+  
+  /* Typography */
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+  /* Shadow */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  background: linear-gradient(180deg, #f0f9ff 0%, #f3f4f6 100%);
+  color: var(--gray-800);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ============================================
+   SIDEBAR NAVIGATION
+   ============================================ */
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 280px;
+  height: 100vh;
+  background: var(--white);
+  border-right: 1px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.05), rgba(37, 99, 235, 0.05));
+}
+
+.sidebar-header h5 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sidebar-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--gray-600);
+  cursor: pointer;
+  padding: 0;
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar-close {
+    display: block;
+  }
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  color: var(--gray-600);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.sidebar-link:hover {
+  background: var(--gray-50);
+  color: var(--blue);
+  padding-left: 1.75rem;
+}
+
+.sidebar-link.active {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(37, 99, 235, 0.1));
+  color: var(--blue);
+  border-left: 3px solid var(--blue);
+  padding-left: 1.5rem;
+}
+
+.sidebar-link i {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--gray-100);
+  background: var(--gray-50);
+}
+
+.sidebar-info {
+  font-size: 0.85rem;
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  width: 44px;
+  height: 44px;
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: 0.5rem;
+  color: var(--white);
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-xl);
+}
+
+@media (max-width: 768px) {
+  .sidebar-toggle {
+    display: flex;
+  }
+
+  .sidebar {
+    width: 250px;
+  }
+
+  body {
+    padding-left: 0;
+  }
+}
+
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  z-index: 999;
+}
+
+.sidebar-overlay.active {
+  display: block;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero-section {
+  background: var(--primary-gradient);
+  color: var(--white);
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background pattern */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  bottom: -50px;
+  left: -50px;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+}
+
+.hero-icon {
+  font-size: 4rem;
+  opacity: 0.9;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  animation: slideInLeft 0.8s ease-out;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  opacity: 0.95;
+  animation: slideInLeft 0.8s ease-out 0.2s both;
+}
+
+.hero-description {
+  font-size: 1rem;
+  opacity: 0.85;
+  animation: slideInLeft 0.8s ease-out 0.4s both;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-section .btn {
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-lg);
+  animation: slideInLeft 0.8s ease-out 0.6s both;
+}
+
+.hero-section .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Illustration Circle */
+.hero-illustration {
+  position: relative;
+  z-index: 1;
+  animation: slideInRight 0.8s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.illustration-circle {
+  width: 280px;
+  height: 280px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6rem;
+  color: rgba(255, 255, 255, 0.8);
+  animation: rotate 20s linear infinite;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   MAIN SECTION
+   ============================================ */
+
+.main-section {
+  background: linear-gradient(180deg, #f0f9ff 0%, #f3f4f6 100%);
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gray-800);
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* ============================================
+   CARD STYLES - GLASSMORPHISM EFFECT
+   ============================================ */
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+  transition: all 0.3s ease;
+}
+
+.glass-effect:hover {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.3);
+  transform: translateY(-5px);
+}
+
+.glass-alert {
+  background: rgba(249, 240, 195, 0.7) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(251, 191, 36, 0.3) !important;
+}
+
+/* Form Card */
+.form-card {
+  border-radius: 2rem;
+}
+
+/* Result Card */
+.result-card {
+  border-radius: 2rem;
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Info Card */
+.info-card {
+  border-radius: 1.5rem;
+  height: 100%;
+}
+
+.info-card .card-title {
+  font-weight: 600;
+  color: var(--gray-800);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.info-card .card-body {
+  padding: 0.9rem;
+}
+
+/* Disclaimer Card */
+.disclaimer-card {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(239, 68, 68, 0.02)) !important;
+  border-left: 4px solid #ef4444;
+}
+
+/* ============================================
+   FORM STYLES
+   ============================================ */
+
+.form-label {
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.textarea-input {
+  resize: vertical;
+  border: 2px solid var(--gray-200);
+  border-radius: 1rem;
+  padding: 1rem;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  background: var(--white);
+}
+
+.textarea-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  outline: none;
+}
+
+.textarea-input::placeholder {
+  color: var(--gray-400);
+}
+
+/* Form Control Styles */
+.form-control,
+.form-control:focus {
+  border-radius: 0.75rem;
+  border: 2px solid var(--gray-200);
+}
+
+.form-control:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+
+.btn {
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: none;
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  border: none;
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+  background: var(--primary-gradient);
+  color: var(--white);
+}
+
+.btn-primary:active {
+  transform: translateY(0px);
+}
+
+.btn-light {
+  background: var(--white);
+  color: var(--indigo);
+  border: none;
+}
+
+.btn-light:hover {
+  background: var(--gray-50);
+  color: var(--indigo);
+  transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+  color: var(--blue);
+  border: 2px solid var(--blue);
+}
+
+.btn-outline-primary:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  border: none;
+  font-size: 1.1rem;
+  padding: 0.75rem 2rem;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(20, 184, 166, 0.3);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   SPINNER & LOADING
+   ============================================ */
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+#loadingState {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* ============================================
+   FEATURE LIST
+   ============================================ */
+
+.feature-list,
+.tips-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feature-list li,
+.tips-list li {
+  padding: 0.3rem 0;
+  font-size: 0.87rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  line-height: 1.4;
+}
+
+.feature-list li:hover,
+.tips-list li:hover {
+  padding-left: 0.3rem;
+  color: var(--blue);
+}
+
+.feature-list i,
+.tips-list i {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   RESULT CONTENT
+   ============================================ */
+
+.result-content {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--gray-800);
+}
+
+.result-content h4 {
+  font-weight: 700;
+  color: var(--blue);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.result-content h4:first-child {
+  margin-top: 0;
+}
+
+.result-content p {
+  margin-bottom: 0.75rem;
+}
+
+.result-content ul {
+  margin: 0.75rem 0 1rem 1.5rem;
+  padding: 0;
+}
+
+.result-content li {
+  margin-bottom: 0.5rem;
+}
+
+.risk-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.risk-low {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.risk-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.risk-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ============================================
+   ALERT STYLES
+   ============================================ */
+
+.alert {
+  border-radius: 1rem;
+  border: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.alert i {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+  background: var(--gray-800);
+  color: var(--white);
+  text-align: center;
+  border-top: 1px solid var(--gray-700);
+  margin-top: auto;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablet & Small Devices */
+@media (max-width: 991px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .hero-illustration {
+    margin-top: 2rem;
+  }
+
+  .illustration-circle {
+    width: 200px;
+    height: 200px;
+    font-size: 4rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 400px;
+  }
+
+  .hero-section::before,
+  .hero-section::after {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-icon {
+    font-size: 3rem;
+  }
+
+  .hero-description {
+    font-size: 0.9rem;
+  }
+
+  .form-card .card-body,
+  .result-card .card-body,
+  .info-card .card-body {
+    padding: 1rem;
+  }
+
+  .textarea-input {
+    font-size: 0.9rem;
+    padding: 0.75rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .btn {
+    font-size: 0.95rem;
+  }
+
+  .btn-lg {
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+  }
+
+  .illustration-circle {
+    width: 150px;
+    height: 150px;
+    font-size: 3rem;
+  }
+
+  /* Stack cards on mobile */
+  .row {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Very Small Devices */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .hero-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-section {
+    min-height: 350px;
+  }
+
+  .hero-section .btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .form-card .card-body,
+  .result-card .card-body {
+    padding: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  .textarea-input {
+    rows: 4;
+  }
+}
+
+/* ============================================
+   ANALYSIS RESULT SECTIONS
+   ============================================ */
+
+.analysis-section {
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 1rem;
+  border-left: 4px solid var(--blue);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.analysis-section:hover {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.section-result-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-result-title i {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.analysis-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0 0;
+}
+
+.analysis-section li {
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  position: relative;
+  color: var(--gray-800);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.analysis-section li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.analysis-section p {
+  color: var(--gray-800);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   LOADING ANIMATION ENHANCEMENT
+   ============================================ */
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner-border {
+  animation: spin 1s linear infinite;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.text-gradient {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+.rounded-pill {
+  border-radius: 50px !important;
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+  .hero-section,
+  .footer,
+  .submit-btn,
+  .alert {
+    display: none;
+  }
+
+  .glass-effect {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-200) !important;
+  }
+}
