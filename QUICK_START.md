@@ -30,7 +30,7 @@ git push -u origin main
 2. Login dengan GitHub (jika belum)
 3. Pilih repository `kos-sickness`
 4. Di "Environment Variables", tambahkan:
-   - `GROQ_API_KEY` = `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`
+   - `GROQ_API_KEY` = `gsk_YOUR_API_KEY_HERE` (isi dengan API key Anda)
    - `DEMO_MODE` = `false`
    - `NODE_ENV` = `production`
 5. Klik **Deploy**
@@ -40,7 +40,7 @@ git push -u origin main
 ```bash
 npm install -g vercel
 cd c:\xampp\htdocs\kossickness
-vercel --env GROQ_API_KEY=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 --env DEMO_MODE=false --env NODE_ENV=production
+vercel --env GROQ_API_KEY=YOUR_API_KEY_HERE --env DEMO_MODE=false --env NODE_ENV=production
 ```
 
 ## ✅ Verifikasi Deployment
